@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SacredSteps - Walk in the Footsteps of Faith</title>
+  <meta name="description" content="Transform your daily walks into meaningful journeys through Scripture. Track your steps through 20 biblical journeys.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #f8f6f2 0%, #fff 100%);
+      color: #2d3748;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      padding: 20px 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      border-bottom: 1px solid #e8e4df;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: #5B8FB9;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      color: #4a5568;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #5B8FB9;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 160px 0 100px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 700;
+      color: #1a202c;
+      margin-bottom: 24px;
+      line-height: 1.1;
+    }
+
+    .hero h1 span {
+      color: #5B8FB9;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #718096;
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+
+    .app-store-btn {
+      display: inline-block;
+      background: #000;
+      color: #fff;
+      padding: 16px 32px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .app-store-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+
+    .hero-image {
+      margin-top: 60px;
+    }
+
+    .hero-image img {
+      max-width: 300px;
+      border-radius: 40px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.15);
+    }
+
+    /* Features */
+    .features {
+      padding: 100px 0;
+      background: #fff;
+    }
+
+    .features h2 {
+      text-align: center;
+      font-size: 40px;
+      margin-bottom: 60px;
+      color: #1a202c;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+    }
+
+    .feature-card {
+      padding: 32px;
+      background: #f8f6f2;
+      border-radius: 20px;
+      transition: transform 0.2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      background: #5B8FB9;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: #1a202c;
+    }
+
+    .feature-card p {
+      color: #718096;
+    }
+
+    /* Journeys */
+    .journeys {
+      padding: 100px 0;
+      background: linear-gradient(135deg, #5B8FB9 0%, #4a7a9e 100%);
+      color: #fff;
+    }
+
+    .journeys h2 {
+      text-align: center;
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+
+    .journeys > p {
+      text-align: center;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto 60px;
+    }
+
+    .journey-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .journey-item {
+      background: rgba(255,255,255,0.1);
+      padding: 20px 24px;
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+    }
+
+    .journey-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .journey-item span {
+      opacity: 0.8;
+      font-size: 14px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 60px 0;
+      background: #1a202c;
+      color: #a0aec0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .footer-links a {
+      color: #a0aec0;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a href="/" class="logo">SacredSteps</a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#journeys">Journeys</a>
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Walk in the <span>Footsteps of Faith</span></h1>
+        <p>Transform your daily walks into meaningful journeys through Scripture. Track your steps through 20 biblical journeys from Genesis to Revelation.</p>
+        <a href="#" class="app-store-btn">Download on the App Store</a>
+        <div class="hero-image">
+          <img src="/screenshot.png" alt="SacredSteps App Screenshot">
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="container">
+        <h2>Features</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">📖</div>
+            <h3>20 Biblical Journeys</h3>
+            <p>Walk alongside Moses, David, Ruth, Jesus, Paul, and 15 more biblical figures through their historic journeys.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🏆</div>
+            <h3>100+ Milestones</h3>
+            <p>Unlock scripture passages, reflections, and beautiful artwork as you progress through each journey.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">❤️</div>
+            <h3>HealthKit Integration</h3>
+            <p>Automatically syncs with Apple Health to track your daily steps without any manual entry.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🎨</div>
+            <h3>Beautiful Artwork</h3>
+            <p>Each milestone features stunning biblical imagery to bring the scriptures to life.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🏅</div>
+            <h3>Achievements</h3>
+            <p>Earn badges and track your progress with streaks, total steps, and completed journeys.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">✨</div>
+            <h3>Daily Reflections</h3>
+            <p>Start each day with inspiring scripture to motivate your walk of faith.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="journeys" id="journeys">
+      <div class="container">
+        <h2>Biblical Journeys</h2>
+        <p>Each journey is based on actual biblical distances and events, bringing scripture to life through your daily steps.</p>
+        <div class="journey-list">
+          <div class="journey-item">
+            <strong>Abraham</strong>
+            <span>Journey to the Promised Land</span>
+          </div>
+          <div class="journey-item">
+            <strong>Moses</strong>
+            <span>The Exodus from Egypt</span>
+          </div>
+          <div class="journey-item">
+            <strong>David</strong>
+            <span>From Shepherd to King</span>
+          </div>
+          <div class="journey-item">
+            <strong>Ruth</strong>
+            <span>Journey to Redemption</span>
+          </div>
+          <div class="journey-item">
+            <strong>Esther</strong>
+            <span>Walk Through the Palace</span>
+          </div>
+          <div class="journey-item">
+            <strong>Jesus</strong>
+            <span>The Galilee Ministry</span>
+          </div>
+          <div class="journey-item">
+            <strong>Paul</strong>
+            <span>First Missionary Journey</span>
+          </div>
+          <div class="journey-item">
+            <strong>+ 13 More</strong>
+            <span>Unlock all journeys with Premium</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <p>&copy; 2025 SacredSteps. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="/support">Support</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
